@@ -1,0 +1,11 @@
+requests
+apscheduler
+sqlalchemy>=2.0
+python-dotenv
+pyyaml
+streamlit
+plotly
+folium
+streamlit-folium
+pandas
+pytest

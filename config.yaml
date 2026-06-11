@@ -1,0 +1,20 @@
+collection:
+  interval_minutes: 20
+  min_magnitude: 2.5          # ignore very small events to keep volume sane
+  poll_window_minutes: 120    # re-query last 2h each run; duplicates are skipped by event id
+  # Default global bounding box (whole world). Region presets are for the dashboard.
+  region_presets:
+    World:        {minlat: -90,  maxlat: 90,   minlon: -180, maxlon: 180}
+    Europe:       {minlat: 34,   maxlat: 72,   minlon: -25,  maxlon: 45}
+    Mediterranean: {minlat: 30,  maxlat: 47,   minlon: -10,  maxlon: 40}
+    Japan:        {minlat: 24,   maxlat: 46,   minlon: 122,  maxlon: 150}
+    California:   {minlat: 32,   maxlat: 42,   minlon: -125, maxlon: -114}
+
+api:
+  usgs_base: https://earthquake.usgs.gov/fdsnws/event/1/query
+  emsc_base: https://www.seismicportal.eu/fdsnws/event/1/query
+  timeout_seconds: 30
+  max_limit: 20000            # USGS hard cap per request
+
+database:
+  path: data/earthquakes.db
